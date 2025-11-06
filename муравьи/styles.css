@@ -1,0 +1,78 @@
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+   
+    background-color: #a8e6a8; 
+    overflow: hidden; 
+}
+.scene {
+    position: relative;
+    width: 600px;
+    height: 600px;
+}
+.sugar-cube {
+    position: absolute;
+    width: 400px;
+    height: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); 
+    background-color: #fff; 
+    border: 1px solid #ddd;
+    box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10; 
+}
+
+.sugar-cube .text {
+    font-size: 32px;
+    font-weight: 900;
+    color: #222;
+    font-family: Arial, sans-serif;
+    text-shadow: 1px 1px 0 #fff;
+}
+.ant {
+    position: absolute;
+    width: 40px; 
+    height: auto;
+    z-index: 20; 
+}
+.ant-1 {
+    top: 150px;
+    left: 450px;
+    transform: rotate(10deg); 
+}
+.ant-2 {
+    top: 520px;
+    left: 200px;
+    transform: rotate(-30deg); 
+    width: 50px; 
+}
+.ant-3 {
+    top: 550px;
+    left: 50px;
+    transform: rotate(-10deg); 
+}
+.ant-4 {
+    
+    top: 200px;
+    left: 500px;
+    transform: rotate(80deg); 
+}
+@keyframes walk-path {
+    0%   { top: 550px; left: 50px; transform: rotate(-10deg); }
+    25%  { top: 520px; left: 150px; transform: rotate(10deg); }
+    50%  { top: 480px; left: 300px; transform: rotate(-20deg); }
+    75%  { top: 460px; left: 450px; transform: rotate(30deg); }
+    100% { top: 400px; left: 500px; transform: rotate(40deg); }
+}
+.ant-3 {
+    animation: walk-path 8s linear infinite alternate;
+}
+   

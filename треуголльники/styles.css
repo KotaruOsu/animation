@@ -1,0 +1,62 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #333; 
+    margin: 0;
+}
+.tri-loader {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    transform-origin: 50% 50%; 
+    animation: full-rotation 3.0s linear infinite; 
+}
+.triangle {
+    position: absolute;
+    width: 100px; 
+    height: 100px; 
+    background-color: transparent;
+    top: 50px;
+    left: 50px;
+    clip-path: polygon(50% 0%, 0% 100%, 100% 100%); 
+    background-color: #007bff; 
+    animation-duration: 3.0s; 
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+.tri-1 {
+    transform: rotate(0deg) translate(0, -50px);
+    animation-name: fade-1;
+}
+
+.tri-2 {
+    transform: rotate(120deg) translate(0, -50px);
+    animation-name: fade-2;
+}
+.tri-3 {
+    transform: rotate(240deg) translate(0, -50px);
+    animation-name: fade-3;
+}
+@keyframes full-rotation {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes fade-1 {
+    0%, 15% { background-color: #007bff; } 
+    20%, 85% { background-color: white; } 
+    90%, 100% { background-color: #007bff; } 
+}
+
+@keyframes fade-2 {
+    0%, 35% { background-color: #007bff; } 
+    40%, 90% { background-color: white; } 
+    95%, 100% { background-color: #007bff; } 
+}
+
+@keyframes fade-3 {
+    0%, 55% { background-color: #007bff; } 
+    60%, 95% { background-color: white; } 
+    100% { background-color: #007bff; } 
+}

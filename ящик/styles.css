@@ -1,0 +1,132 @@
+:root {
+    --W: 300px;  
+    --H: 430px;  
+    --D: 230px;  
+    --THICKNESS: 1px; 
+    --H-D: 143px; 
+    --gap: 0px; 
+    --case-color: #333;
+    --top-color: #555; 
+    --front-color: #222; 
+    --handle-color: silver;
+    --pull-out: 50px; 
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #b0c4de;
+    margin: 0;
+    overflow: hidden;
+}
+
+.scene {
+    perspective: 1000px;
+    width: var(--W);
+    height: var(--H);
+}
+
+.cabinet {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d; 
+    transform: rotateX(-15deg) rotateY(30deg); 
+}
+.case {
+    position: absolute;
+    background: var(--case-color);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.4);
+    border: 1px solid #111;
+    box-sizing: border-box;
+    transform-origin: 50% 50%;
+}
+.back {
+    width: 200px;
+    height: 400px;
+
+    transform: translateZ(calc(var(--D) / -2)); 
+}
+.top {
+    width: 400px;
+    height: 1000px; 
+    background: var(--top-color);
+    height: 100px;
+    transform: rotateX(90deg) 
+               translateY(calc(var(--H) / -2)) 
+               translateY(calc(var(--THICKNESS) / 2)); 
+}
+.bottom {
+    width: var(--W);
+    height: var(--D);
+    height: var(--THICKNESS);
+    transform: rotateX(90deg) 
+               translateY(calc(var(--H) / 2)) 
+               translateY(calc(var(--THICKNESS) / -2));
+}
+        .left {
+            height: 356px;
+            width: 210px;
+            top: 8px;
+        }
+.right {
+    height: 400px;
+    width: 300px;
+    top: 10px; 
+}
+
+.left {
+    transform: rotateY(-90deg) 
+               translateZ(calc(var(--W) / 2)) 
+               translateX(calc(var(--D) / 2)); 
+}
+
+.right {
+    transform: rotateY(90deg) 
+               translateZ(calc(var(--W) / 2)) 
+               translateX(calc(var(--D) / 2)); 
+}
+.drawer-wrapper {
+    position: absolute;
+    width: var(--W);
+    height: var(--H-D);
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease-out; 
+    transform: translateZ(calc(var(--D) / 2));
+}
+.top-drawer {
+    top: var(--THICKNESS); 
+}
+.middle-drawer {
+    top: calc(var(--THICKNESS) + var(--H-D));
+}
+.bottom-drawer {
+    top: calc(var(--THICKNESS) + var(--H-D) * 2);
+}
+
+.drawer-front {
+    position: absolute;
+    width: calc(var(--W) - var(--gap) * 2);
+    height: calc(var(--H-D) - var(--gap)); 
+    background: var(--front-color);
+    border: 1px solid #111;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translate(var(--gap), calc(var(--gap) / 2)); 
+}
+
+.handle {
+    width: 80px;
+    height: 5px;
+    background: var(--handle-color);
+    border-radius: 3px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+.drawer-wrapper:hover {
+    transform: translateZ(calc(var(--D) / 2 + var(--pull-out))); 
+}
+   
